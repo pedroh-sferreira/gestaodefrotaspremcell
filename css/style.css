@@ -1,0 +1,470 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* ============================================================================
+   1. TOKENS FIXOS (independentes de tema)
+   ============================================================================ */
+:root {
+  --pc-primary:        #11319B;
+  --pc-primary-hover:  #3A56C4;
+
+  --pc-navy:           #0B1229;
+  --pc-navy-2:         #101A3A;
+  --pc-navy-3:         #16224A;
+
+  --pc-success:        #2FAE66;
+  --pc-warning:        #d97706;
+  --pc-danger:         #dc2626;
+  --pc-info:           #0284c7;
+
+  --pc-shadow-sm:  0 1px 3px rgba(2, 6, 23, 0.06);
+  --pc-shadow:     0 4px 14px rgba(2, 6, 23, 0.09);
+  --pc-shadow-lg:  0 20px 50px rgba(2, 6, 23, 0.14);
+
+  --pc-radius-sm: 6px;
+  --pc-radius:    10px;
+  --pc-radius-lg: 14px;
+  --pc-radius-xl: 20px;
+
+  --pc-font:         "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --pc-font-display: "Archivo", var(--pc-font);
+  --pc-font-mono:    "IBM Plex Mono", ui-monospace, "Cascadia Code", "Fira Code", monospace;
+
+  --pc-sidebar-w:         240px;
+  --pc-sidebar-collapsed: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+
+/* ============================================================================
+   2. TEMAS  (padrão = dark | [data-theme="light"] = claro)
+   Todas as cores de componentes usam SOMENTE estas variáveis.
+   ============================================================================ */
+.pc-app {
+  color-scheme: dark;
+  font-family: var(--pc-font);
+  font-size: 14px;
+
+  /* superfícies */
+  --bg:            #0B1229;
+  --card:          #111B3D;
+  --card-2:        #16224A;
+  --input-bg:      #0B1229;
+  --hover:         rgba(255, 255, 255, 0.05);
+  --hover-strong:  rgba(255, 255, 255, 0.10);
+  --overlay:       rgba(3, 7, 18, 0.65);
+
+  /* bordas */
+  --border:        rgba(255, 255, 255, 0.10);
+  --border-input:  rgba(255, 255, 255, 0.18);
+
+  /* texto */
+  --text:          rgba(255, 255, 255, 0.92);
+  --text-muted:    rgba(255, 255, 255, 0.60);
+
+  /* marca (no escuro usa tons mais claros p/ ter contraste) */
+  --btn:           #3A56C4;
+  --btn-hover:     #4C6AE0;
+  --btn-active:    #2FAE66;
+  --brand:         #7C96FF;
+  --brand-soft:    rgba(124, 150, 255, 0.14);
+  --brand-ring:    rgba(124, 150, 255, 0.35);
+  --accent:        #8FA6FF;
+
+  /* sidebar */
+  --sb-bg:         #080E21;
+  --sb-text:       rgba(255, 255, 255, 0.80);
+  --sb-muted:      #7C88A8;
+  --sb-hover:      rgba(255, 255, 255, 0.07);
+  --sb-active-bg:  rgba(124, 150, 255, 0.16);
+  --sb-active-fg:  #ffffff;
+  --sb-border:     rgba(255, 255, 255, 0.08);
+
+  /* badges */
+  --b-info-bg:   rgba(56, 169, 228, 0.16);   --b-info-fg:   #5cbcf0;
+  --b-ok-bg:     rgba(47, 174, 102, 0.16);   --b-ok-fg:     #4ade80;
+  --b-warn-bg:   rgba(245, 158, 11, 0.16);   --b-warn-fg:   #fbbf24;
+  --b-danger-bg: rgba(239, 68, 68, 0.16);    --b-danger-fg: #f87171;
+  --danger-fg:   #f87171;
+
+  --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.55);
+
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.pc-app[data-theme="light"] {
+  color-scheme: light;
+
+  --bg:            #F6F8FC;
+  --card:          #ffffff;
+  --card-2:        #F0F3FA;
+  --input-bg:      #ffffff;
+  --hover:         rgba(17, 49, 155, 0.05);
+  --hover-strong:  rgba(17, 49, 155, 0.10);
+  --overlay:       rgba(11, 18, 41, 0.40);
+
+  --border:        rgba(138, 147, 166, 0.28);
+  --border-input:  rgba(138, 147, 166, 0.55);
+
+  --text:          #0B1229;
+  --text-muted:    #6B7491;
+
+  --btn:           #11319B;
+  --btn-hover:     #3A56C4;
+  --brand:         #11319B;
+  --brand-soft:    rgba(17, 49, 155, 0.08);
+  --brand-ring:    rgba(17, 49, 155, 0.22);
+  --accent:        #11319B;
+
+  --sb-bg:         #ffffff;
+  --sb-text:       #4A5373;
+  --sb-muted:      #A7AEC4;
+  --sb-hover:      rgba(17, 49, 155, 0.06);
+  --sb-active-bg:  rgba(17, 49, 155, 0.10);
+  --sb-active-fg:  #11319B;
+  --sb-border:     rgba(138, 147, 166, 0.28);
+
+  --b-info-bg:   rgba(2, 132, 199, 0.12);   --b-info-fg:   #0369a1;
+  --b-ok-bg:     rgba(47, 174, 102, 0.14);  --b-ok-fg:     #1c7a45;
+  --b-warn-bg:   rgba(217, 119, 6, 0.13);   --b-warn-fg:   #b45309;
+  --b-danger-bg: rgba(220, 38, 38, 0.10);   --b-danger-fg: #b91c1c;
+  --danger-fg:   #b91c1c;
+
+  --shadow-modal: 0 20px 50px rgba(2, 6, 23, 0.18);
+}
+
+.pc-app [hidden] { display: none !important; }
+
+/* Scrollbars */
+.pc-app * { scrollbar-width: thin; scrollbar-color: var(--border-input) transparent; }
+.pc-app *::-webkit-scrollbar { width: 8px; height: 8px; }
+.pc-app *::-webkit-scrollbar-track { background: transparent; }
+.pc-app *::-webkit-scrollbar-thumb { background: var(--border-input); border-radius: 8px; }
+.pc-app *::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ============================================================================
+   3. SIDEBAR
+   ============================================================================ */
+.pc-sidebar {
+  position: fixed; left: 0; top: 0; bottom: 0;
+  width: var(--pc-sidebar-w);
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  border-right: 1px solid var(--sb-border);
+  display: flex; flex-direction: column;
+  z-index: 40;
+  transition: width 0.2s ease;
+}
+.pc-sidebar.collapsed { width: var(--pc-sidebar-collapsed); }
+
+.pc-sidebar-header { display: flex; align-items: center; gap: 10px; padding: 16px; min-height: 56px; border-bottom: 1px solid var(--sb-border); }
+.pc-sidebar-logo { font-family: var(--pc-font-display); font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; color: var(--text); text-decoration: none; }
+.pc-sidebar.collapsed .pc-sidebar-logo { opacity: 0; width: 0; padding: 0; }
+
+.pc-app .pc-sidebar-toggle { background: transparent; border: 0; color: var(--sb-text); padding: 8px; cursor: pointer; border-radius: 8px; flex-shrink: 0; transform: none; }
+.pc-app .pc-sidebar-toggle:hover { background: var(--sb-hover); color: var(--text); filter: none; transform: none; }
+
+.pc-sidebar-nav { flex: 1; padding: 12px 8px; overflow-y: auto; }
+.pc-sidebar-section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sb-muted); padding: 10px 12px; }
+.pc-sidebar.collapsed .pc-sidebar-section-label { display: none; }
+
+.pc-app .pc-sidebar-link {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; padding: 11px 12px; margin-bottom: 2px;
+  color: var(--sb-text); background: transparent; border: 0;
+  border-radius: 10px;
+  text-decoration: none; cursor: pointer;
+  font-size: 13.5px; font-weight: 600; text-align: left;
+  transform: none; filter: none;
+  transition: background 0.15s, color 0.15s;
+}
+.pc-app .pc-sidebar-link:hover { background: var(--sb-hover); color: var(--text); filter: none; transform: none; }
+.pc-app .pc-sidebar-link.active { background: var(--sb-active-bg); color: var(--sb-active-fg); font-weight: 700; box-shadow: inset 3px 0 0 var(--brand); }
+.pc-sidebar-link-icon { flex-shrink: 0; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; }
+.pc-sidebar.collapsed .pc-sidebar-link { justify-content: center; padding: 12px; }
+.pc-sidebar.collapsed .pc-sidebar-link-text { opacity: 0; width: 0; padding: 0; overflow: hidden; }
+
+/* ============================================================================
+   4. ÁREA PRINCIPAL
+   ============================================================================ */
+.pc-main-area { margin-left: var(--pc-sidebar-w); min-height: 100vh; background: var(--bg); transition: margin-left 0.2s ease; }
+.pc-sidebar.collapsed ~ .pc-main-area { margin-left: var(--pc-sidebar-collapsed); }
+.pc-main-content { padding: 20px 24px; max-width: 1920px; margin: 0 auto; }
+.pc-main-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.pc-main-title { margin: 0; font-family: var(--pc-font-display); font-size: 1.35rem; font-weight: 700; }
+.pc-main-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+/* Alternador de tema */
+.pc-theme-toggle { display: inline-flex; align-items: center; gap: 4px; background: var(--card); border: 1px solid var(--border-input); border-radius: 999px; padding: 4px; }
+.pc-app .pc-theme-toggle-btn { display: flex; align-items: center; justify-content: center; width: 38px; height: 34px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--text-muted); cursor: pointer; transform: none; filter: none; transition: background .15s, color .15s; }
+.pc-app .pc-theme-toggle-btn:hover { color: var(--text); background: var(--hover); transform: none; filter: none; }
+.pc-app .pc-theme-toggle-btn.active { background: var(--btn); color: #fff; }
+
+/* ============================================================================
+   5. CONTROLES DE FORMULÁRIO
+   ============================================================================ */
+.pc-app button:where(:not([class*="ag-"])) {
+  background: var(--btn); color: #fff; border: 0;
+  padding: 9px 14px; border-radius: var(--pc-radius);
+  font: 600 13px/1.2 var(--pc-font);
+  cursor: pointer;
+  transition: background .15s, transform .1s, box-shadow .15s;
+}
+.pc-app button:where(:not([class*="ag-"])):hover { background: var(--btn-hover); transform: translateY(-1px); }
+.pc-app button:where(:not([class*="ag-"])):active { transform: translateY(0); }
+.pc-app button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.pc-app button:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
+.pc-app button.active { background: var(--btn-active); }
+
+.pc-app .ghost,
+.pc-app .btn-secondary { background: transparent; border: 1px solid var(--border-input); color: var(--text); }
+.pc-app .ghost:hover,
+.pc-app .btn-secondary:hover { background: var(--hover-strong); }
+.pc-app .btn-accent  { background: var(--btn); color: #fff; }
+.pc-app .btn-success { background: var(--pc-success); color: #fff; }
+.pc-app .btn-success:hover { background: #28995a; }
+.pc-app .btn-danger  { background: var(--pc-danger); color: #fff; }
+.pc-app .btn-danger:hover { background: #b91c1c; }
+.pc-app .btn-sm { padding: 5px 10px; font-size: 12px; }
+.pc-app .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.pc-app input, .pc-app select, .pc-app textarea {
+  width: 100%; padding: 9px 10px;
+  border-radius: var(--pc-radius);
+  border: 1px solid var(--border-input);
+  background: var(--input-bg); color: var(--text);
+  font: inherit;
+  transition: border-color .15s, box-shadow .15s;
+}
+.pc-app textarea { resize: vertical; min-height: 64px; }
+.pc-app input::placeholder, .pc-app textarea::placeholder { color: var(--text-muted); opacity: .8; }
+.pc-app input:focus, .pc-app select:focus, .pc-app textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-ring); }
+.pc-app input:disabled, .pc-app select:disabled, .pc-app textarea:disabled { opacity: .6; cursor: not-allowed; background: var(--hover); }
+.pc-app select option { background: var(--card); color: var(--text); }
+.pc-app input[type="checkbox"], .pc-app input[type="radio"] { width: auto; accent-color: var(--brand); }
+.pc-app select.inline { width: auto; min-width: 140px; }
+.pc-app label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+
+/* ============================================================================
+   6. CARDS E ESTATÍSTICAS
+   ============================================================================ */
+.pc-card { background: var(--card); border: 1px solid var(--border); padding: 16px; border-radius: 12px; box-shadow: var(--pc-shadow-sm); }
+.pc-stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: var(--pc-shadow-sm); }
+.pc-stat-value { font-size: 1.75rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.pc-stat-value.sm { font-size: 1.35rem; }
+.pc-stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+
+/* Abas (Solicitações / Locações / Programação Financeira) */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 16px; overflow-x: auto; }
+.pc-app .tab { background: transparent; color: var(--text-muted); border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 10px 16px; font-weight: 600; white-space: nowrap; }
+.pc-app .tab:hover { background: var(--hover); color: var(--text); transform: none; }
+.pc-app .tab.active { background: transparent; color: var(--brand); border-bottom-color: var(--brand); }
+
+/* ============================================================================
+   7. BARRA DE FILTROS
+   ============================================================================ */
+.pc-filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding: 10px 12px; margin-bottom: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+.pc-filter-bar label { font-size: 11px; gap: 4px; flex: none; color: var(--text-muted); font-weight: 600; }
+.pc-filter-bar input, .pc-filter-bar select { font-size: 12px; padding: 6px 8px; width: auto; min-width: 90px; }
+.pc-filter-bar .check { flex-direction: row; align-items: center; gap: 6px; font-size: 12px; padding-bottom: 6px; color: var(--text); }
+.pc-filter-bar .spacer { flex: 1; }
+
+/* ============================================================================
+   8. TABELAS
+   ============================================================================ */
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--card); max-height: calc(100vh - 330px); min-height: 120px; }
+.table-wrap.plain { max-height: none; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; }
+.data-table th { position: sticky; top: 0; z-index: 1; background: var(--card-2); color: var(--text-muted); text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.data-table td { padding: 9px 12px; border-top: 1px solid var(--border); vertical-align: middle; }
+.data-table tbody tr:first-child td { border-top: 0; }
+.data-table tbody tr:hover { background: var(--hover); }
+.data-table tr.clickable { cursor: pointer; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .wrap { white-space: normal; min-width: 180px; }
+.data-table .actions { text-align: right; }
+.data-table .actions .btn-row { justify-content: flex-end; flex-wrap: nowrap; }
+.data-table tfoot td { font-weight: 800; background: var(--card-2); border-top: 2px solid var(--border-input); }
+
+.muted { color: var(--text-muted); }
+.empty-state { text-align: center; padding: 48px 20px; border: 1px dashed var(--border-input); border-radius: 12px; background: var(--card); }
+.empty-state h3 { margin: 0 0 6px; font-family: var(--pc-font-display); }
+.empty-state p { margin: 0 0 16px; color: var(--text-muted); }
+
+/* ============================================================================
+   9. AG GRID (funciona com ag-theme-quartz, alpine e balham)
+   ============================================================================ */
+.pc-app .ag-theme-quartz,
+.pc-app .ag-theme-alpine,
+.pc-app .ag-theme-balham {
+  --ag-font-family: var(--pc-font);
+  --ag-font-size: 13px;
+  --ag-background-color: var(--card);
+  --ag-foreground-color: var(--text);
+  --ag-data-color: var(--text);
+  --ag-header-background-color: var(--card-2);
+  --ag-header-foreground-color: var(--text-muted);
+  --ag-header-cell-hover-background-color: var(--hover-strong);
+  --ag-border-color: var(--border);
+  --ag-secondary-border-color: var(--border);
+  --ag-row-border-color: var(--border);
+  --ag-odd-row-background-color: transparent;
+  --ag-row-hover-color: var(--hover);
+  --ag-selected-row-background-color: var(--brand-soft);
+  --ag-range-selection-background-color: var(--brand-soft);
+  --ag-active-color: var(--brand);
+  --ag-accent-color: var(--brand);
+  --ag-checkbox-checked-color: var(--brand);
+  --ag-input-border-color: var(--border-input);
+  --ag-input-focus-border-color: var(--brand);
+  --ag-control-panel-background-color: var(--card);
+  --ag-menu-background-color: var(--card);
+  --ag-subheader-background-color: var(--card-2);
+  --ag-modal-overlay-background-color: var(--overlay);
+  --ag-tooltip-background-color: var(--card-2);
+  --ag-disabled-foreground-color: var(--text-muted);
+  --ag-icon-font-color: var(--text-muted);
+  --ag-header-column-resize-handle-color: var(--border-input);
+  --ag-popup-shadow: var(--shadow-modal);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.pc-app .ag-theme-quartz .ag-header-cell-text,
+.pc-app .ag-theme-alpine .ag-header-cell-text,
+.pc-app .ag-theme-balham .ag-header-cell-text { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.pc-app .ag-root-wrapper { border: 0; background: var(--card); }
+.pc-app .ag-cell { display: flex; align-items: center; }
+.pc-app .ag-cell.num, .pc-app .ag-cell.ag-right-aligned-cell { font-variant-numeric: tabular-nums; }
+.pc-app .ag-row-pinned, .pc-app .ag-floating-bottom { background: var(--card-2); font-weight: 800; }
+.pc-app .ag-overlay-no-rows-wrapper, .pc-app .ag-overlay-loading-wrapper { background: transparent; color: var(--text-muted); }
+.pc-app .ag-input-field-input, .pc-app .ag-text-field-input { background: var(--input-bg); color: var(--text); }
+
+/* ============================================================================
+   10. BADGES
+   ============================================================================ */
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; line-height: 1.6; white-space: nowrap; }
+.b-info   { background: var(--b-info-bg);   color: var(--b-info-fg); }
+.b-ok     { background: var(--b-ok-bg);     color: var(--b-ok-fg); }
+.b-warn   { background: var(--b-warn-bg);   color: var(--b-warn-fg); }
+.b-danger { background: var(--b-danger-bg); color: var(--b-danger-fg); }
+.b-muted  { background: var(--hover-strong); color: var(--text-muted); }
+
+/* ============================================================================
+   11. FORMULÁRIOS
+   ============================================================================ */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.form-grid .full, .full { grid-column: 1 / -1; }
+.fld-label { font-weight: 600; font-size: 12px; color: var(--text); }
+.fld .req { color: var(--danger-fg); }
+.fld-hint { font-size: 11.5px; color: var(--text-muted); line-height: 1.4; }
+.fld-err { color: var(--danger-fg); font-size: 12px; font-weight: 600; }
+.fld-err:empty { display: none; }
+.fld.invalid input, .fld.invalid select, .fld.invalid textarea { border-color: var(--pc-danger); }
+.err-box { background: var(--b-danger-bg); border: 1px solid var(--pc-danger); color: var(--danger-fg); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; font-weight: 600; }
+
+fieldset.sec { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 0 0 16px; min-width: 0; }
+fieldset.sec legend { font-family: var(--pc-font-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; padding: 0 8px; color: var(--text-muted); }
+.rule-note { font-size: 12.5px; line-height: 1.5; padding: 10px 12px; border-left: 3px solid var(--brand); background: var(--brand-soft); border-radius: 8px; margin-bottom: 14px; }
+
+.calc-out { padding: 9px 10px; border-radius: var(--pc-radius); background: var(--hover); border: 1px dashed var(--border-input); min-height: 38px; display: flex; align-items: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.calc-out.big { font-size: 1.25rem; color: var(--accent); }
+.calc-out.warn { border-color: var(--pc-warning); }
+
+/* ============================================================================
+   12. MODAL
+   ============================================================================ */
+.pc-modal-overlay { position: fixed; inset: 0; background: var(--overlay); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.pc-modal-card {
+  width: min(880px, 92vw); max-height: 90vh;
+  display: flex; flex-direction: column;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border); border-radius: 16px;
+  padding: 24px; box-shadow: var(--shadow-modal);
+  animation: pc-modal-fade-in 0.2s ease-out;
+}
+.pc-modal-content { flex: 1; overflow-y: auto; min-height: 0; padding-right: 4px; }
+.pc-modal-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px; flex-shrink: 0; }
+.modal-title { margin: 0; font-family: var(--pc-font-display); font-size: 1.1rem; }
+.modal-footer { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); margin-top: 16px; flex-shrink: 0; }
+.modal-footer:empty { display: none; }
+.modal-footer .grow { flex: 1; }
+.sub-title { font-family: var(--pc-font-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; margin: 20px 0 10px; color: var(--text-muted); }
+.sub-title:first-child { margin-top: 0; }
+
+@keyframes pc-modal-fade-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============================================================================
+   13. DETALHES (chave/valor) E TABELA DE CÁLCULO
+   ============================================================================ */
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 18px; margin: 0; }
+.kv dt { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); margin-bottom: 2px; }
+.kv dd { margin: 0; font-weight: 600; word-break: break-word; }
+
+.calc-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.calc-table td { padding: 9px 6px; border-top: 1px solid var(--border); }
+.calc-table tr:first-child td { border-top: 0; }
+.calc-table td.v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc-table td.d { color: var(--text-muted); font-size: 12px; }
+.calc-table tr.group td { font-family: var(--pc-font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); padding-top: 16px; border-top: 0; }
+.calc-table tr.total td { font-size: 1.1rem; font-weight: 800; border-top: 2px solid var(--border-input); color: var(--accent); }
+.calc-table tr.subtotal td { font-weight: 800; }
+
+/* ============================================================================
+   14. TOASTS
+   ============================================================================ */
+.toast-root { position: fixed; right: 16px; bottom: 16px; z-index: 100; display: flex; flex-direction: column; gap: 8px; max-width: min(380px, 92vw); }
+.toast { padding: 11px 14px; border-radius: 10px; font-weight: 600; font-size: 13px; background: var(--pc-navy-3); color: #fff; border-left: 4px solid var(--pc-info); box-shadow: var(--pc-shadow-lg); animation: pc-modal-fade-in .2s ease-out; }
+.pc-app[data-theme="light"] .toast { background: #0B1229; }
+.toast.ok  { border-left-color: var(--pc-success); }
+.toast.err { border-left-color: var(--pc-danger); }
+
+/* ============================================================================
+   15. RESPONSIVO
+   ============================================================================ */
+@media (max-width: 768px) {
+  .pc-main-area { margin-left: var(--pc-sidebar-collapsed) !important; }
+  .pc-main-content { padding: 12px; }
+  .pc-modal-card { padding: 16px; width: 96vw !important; max-height: 94vh; }
+  .table-wrap { max-height: none; }
+  .modal-footer .btn-row { width: 100%; }
+  .pc-filter-bar input, .pc-filter-bar select { min-width: 70px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-app * { transition: none !important; animation: none !important; }
+}
+/* ============================================================================
+   16. CORREÇÃO DARK: variáveis que o JS usa (var(--surface) / var(--primary))
+   ============================================================================ */
+.pc-app { --surface: var(--card); --primary: var(--btn); }
+.pc-app .tf-bar button[data-tf-clear] { color: var(--brand); }
+
+/* ============================================================================
+   17. MODAL DE SOLICITAÇÃO (layout em seções, grade de 12 colunas)
+   ============================================================================ */
+.sol-form { display: flex; flex-direction: column; gap: 10px; }
+.sol-sec { border: 1px solid var(--border); background: var(--card-2); border-radius: 12px; padding: 12px 14px; }
+.sol-sec-title { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+.sol-step { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-size: 11px; font-weight: 800; letter-spacing: 0; }
+
+.sol-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px 12px; align-items: start; }
+.sol-grid[hidden] { display: none; }
+.sol-grid > .sol-grid { grid-column: 1 / -1; }
+.sol-grid > .c3  { grid-column: span 3; }
+.sol-grid > .c4  { grid-column: span 4; }
+.sol-grid > .c6  { grid-column: span 6; }
+.sol-grid > .c8  { grid-column: span 8; }
+.sol-grid > .c12 { grid-column: 1 / -1; }
+
+@media (max-width: 640px) {
+  .sol-grid > .c3, .sol-grid > .c4, .sol-grid > .c6, .sol-grid > .c8 { grid-column: 1 / -1; }
+}
